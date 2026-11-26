@@ -175,7 +175,30 @@ VALUES(?,?,?,?,?,?,?,?,?)''',(name,phone,str(f.get('email','')).strip()[:150],st
  return redirect('/contact?thanks=1')
 
 @app.get('/robots.txt')
-def robots():return Response('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /setup\n',media_type='text/plain')
+def robots():
+ return Response(
+  'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /setup\n'
+  'Sitemap: https://chungyang.lexid.site/sitemap.xml\n',
+  media_type='text/plain'
+ )
+
+@app.get('/llms.txt')
+def llms():
+ # Public navigation only. Never infer prices, availability, or booking status.
+ info = (
+  '# 청양플러스 여행사 — 공개 사이트 안내\n\n'
+  '> 청양플러스 여행사의 공개 여행 소개 및 상담 사이트입니다.\n\n'
+  '현재 여행 일정, 가격, 예약 가능 여부는 이 파일에서 보증하지 않으며 공식 사이트에서 확인해야 합니다.\n\n'
+  '## Public pages\n'
+  '- [홈](https://chungyang.lexid.site/): 사이트 안내\n'
+  '- [회사 소개](https://chungyang.lexid.site/about): 공개 소개\n'
+  '- [여행 상품](https://chungyang.lexid.site/tours): 게시된 공개 여행 정보(변경 가능)\n'
+  '- [상담](https://chungyang.lexid.site/contact): 여행 상담 안내\n'
+  '- [사이트맵](https://chungyang.lexid.site/sitemap.xml): 공개 URL 목록\n\n'
+  '관리자, 설정, 고객 상담 기록 및 내부 경로는 공개 안내 대상이 아닙니다.\n'
+ )
+ return Response(info, media_type='text/plain; charset=utf-8')
+
 @app.get('/sitemap.xml')
 def sitemap():
  base=os.environ.get('CYPLUS_PUBLIC_URL','http://localhost:8787').rstrip('/')
